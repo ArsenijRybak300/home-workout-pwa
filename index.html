@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#10192f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="ДомТренер" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png" />
+  <title>Домашний тренер — план по максимуму</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="jquery.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Bodyweight planner</p>
+        <h1>Домашний тренер</h1>
+        <p class="hero-text">Введи максимум за один подход — сайт рассчитает безопасные рабочие подходы, паузы отдыха и 4-недельный прогресс для тренировок дома.</p>
+      </div>
+      <div class="hero-card">
+        <span class="card-number">4</span>
+        <span>недели плана</span>
+        <small>3 тренировки в неделю, без зала и инвентаря</small>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Разделы сайта">
+      <button class="tab-btn active" data-tab="setup">Старт</button>
+      <button class="tab-btn" data-tab="plan">План</button>
+      <button class="tab-btn" data-tab="exercises">Упражнения</button>
+      <button class="tab-btn" data-tab="science">Обоснование</button>
+    </nav>
+
+    <main>
+      <section id="setup" class="tab-panel active">
+        <div class="section-heading">
+          <p class="eyebrow">Шаг 1</p>
+          <h2>Введи свои текущие максимумы</h2>
+          <p>Максимум — это один честный подход с нормальной техникой, без рывков и «дожима любой ценой».</p>
+        </div>
+
+        <form id="profileForm" class="profile-grid">
+          <article class="input-card" data-ex="pullups">
+            <label class="switch-row"><input type="checkbox" checked class="include-ex" /> <span>Подтягивания</span></label>
+            <input type="number" min="0" max="80" value="5" class="max-input" aria-label="Максимум подтягиваний" />
+            <small>повторений максимум</small>
+          </article>
+
+          <article class="input-card" data-ex="pushups">
+            <label class="switch-row"><input type="checkbox" checked class="include-ex" /> <span>Отжимания</span></label>
+            <input type="number" min="0" max="150" value="15" class="max-input" aria-label="Максимум отжиманий" />
+            <small>повторений максимум</small>
+          </article>
+
+          <article class="input-card" data-ex="dips">
+            <label class="switch-row"><input type="checkbox" checked class="include-ex" /> <span>Отжимания на брусьях</span></label>
+            <input type="number" min="0" max="100" value="6" class="max-input" aria-label="Максимум отжиманий на брусьях" />
+            <small>повторений максимум</small>
+          </article>
+
+          <article class="input-card" data-ex="plank">
+            <label class="switch-row"><input type="checkbox" checked class="include-ex" /> <span>Планка</span></label>
+            <input type="number" min="5" max="600" value="40" class="max-input" aria-label="Максимум планки в секундах" />
+            <small>секунд максимум</small>
+          </article>
+
+          <article class="input-card" data-ex="legraises">
+            <label class="switch-row"><input type="checkbox" checked class="include-ex" /> <span>Пресс: подъёмы ног лёжа</span></label>
+            <input type="number" min="0" max="150" value="12" class="max-input" aria-label="Максимум подъёмов ног" />
+            <small>повторений максимум</small>
+          </article>
+        </form>
+
+        <div class="settings-panel">
+          <label>
+            Уровень осторожности
+            <select id="levelSelect">
+              <option value="easy">Новичок / после перерыва</option>
+              <option value="normal" selected>Обычный</option>
+              <option value="hard">Уверенный</option>
+            </select>
+          </label>
+          <label>
+            Тренировок в неделю
+            <select id="frequencySelect">
+              <option value="2">2</option>
+              <option value="3" selected>3</option>
+              <option value="4">4</option>
+            </select>
+          </label>
+          <button type="button" id="generateBtn" class="primary-btn">Рассчитать план</button>
+        </div>
+
+        <div class="note-box">
+          <strong>Важно:</strong> если в упражнении максимум 0–2 повторения, сайт всё равно даст план, но лучше использовать облегчённую вариацию: резинка для подтягиваний, отжимания от стола, короткая планка с коленей.
+        </div>
+        <div class="install-card" id="installHelp">
+          <div>
+            <strong>Установка на iPhone</strong>
+            <p>Открой сайт в Safari → нажми «Поделиться» → «На экран Домой» → оставь включённым «Открывать как веб‑приложение». После этого сайт запустится отдельной иконкой, почти как обычное приложение.</p>
+            <small id="pwaStatus">Проверяю режим запуска…</small>
+          </div>
+          <div class="phone-badge" aria-hidden="true">12 mini</div>
+        </div>
+
+      </section>
+
+      <section id="plan" class="tab-panel">
+        <div class="section-heading plan-heading">
+          <div>
+            <p class="eyebrow">Шаг 2</p>
+            <h2>Твой план тренировок</h2>
+            <p id="planSummary">Нажми «Рассчитать план», чтобы увидеть подходы и отдых.</p>
+          </div>
+          <div class="selectors">
+            <label>Неделя <select id="weekSelect"></select></label>
+            <label>День <select id="daySelect"></select></label>
+          </div>
+        </div>
+
+        <div id="planContainer" class="plan-container empty-state">
+          <h3>План ещё не рассчитан</h3>
+          <p>Заполни максимум по упражнениям на вкладке «Старт».</p>
+        </div>
+
+        <aside id="timerPanel" class="timer-panel" aria-live="polite">
+          <div>
+            <small>Таймер отдыха</small>
+            <strong id="timerTitle">Готов к работе</strong>
+          </div>
+          <div class="timer-time" id="timerTime">00:00</div>
+          <div class="timer-actions">
+            <button id="pauseTimer" type="button">Пауза</button>
+            <button id="resetTimer" type="button">Сброс</button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="exercises" class="tab-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Техника</p>
+          <h2>Разделы упражнений</h2>
+          <p>Нажми на карточку, чтобы раскрыть технику, частые ошибки и упрощения.</p>
+        </div>
+        <div id="exerciseCards" class="exercise-grid"></div>
+      </section>
+
+      <section id="science" class="tab-panel">
+        <div class="section-heading">
+          <p class="eyebrow">Почему так считается</p>
+          <h2>Научная логика расчёта</h2>
+        </div>
+        <div class="science-grid">
+          <article>
+            <h3>1. Не каждый подход до отказа</h3>
+            <p>Расчёт берёт примерно 45–65% от твоего максимума на подход. Так остаётся запас 2–4 повтора, техника меньше ломается, а суммарный объём получается выше и стабильнее.</p>
+          </article>
+          <article>
+            <h3>2. Объём растёт постепенно</h3>
+            <p>Неделя 1 — адаптация, неделя 2 — небольшой плюс к объёму, неделя 3 — самый тяжёлый блок, неделя 4 — разгрузка и повторный тест максимума.</p>
+          </article>
+          <article>
+            <h3>3. Пауза зависит от нагрузки</h3>
+            <p>Чем ближе подход к твоему максимуму и чем тяжелее упражнение, тем длиннее отдых. Для подтягиваний и брусьев пауза обычно больше, чем для пресса.</p>
+          </article>
+          <article>
+            <h3>4. Баланс движений</h3>
+            <p>План сочетает тягу, жим, стабилизацию корпуса и пресс. Это снижает перекос в сторону одних только отжиманий.</p>
+          </article>
+        </div>
+        <div class="formula-box">
+          <h3>Формула в простом виде</h3>
+          <p><code>рабочий подход = максимум × коэффициент подхода × коэффициент недели × коэффициент уровня</code></p>
+          <p><code>отдых = 45 сек + относительная тяжесть подхода + бонус за сложность упражнения</code></p>
+          <p>Результат округляется: повторения — до целых, планка — до 5 секунд.</p>
+        </div>
+        <div class="sources-box">
+          <h3>Источники для принципов</h3>
+          <ul>
+            <li>American College of Sports Medicine: силовая нагрузка минимум 2 раза в неделю и принципы прогрессии.</li>
+            <li>ACSM Position Stand: для мышечной выносливости применяются лёгкие/умеренные нагрузки, высокие повторы и короткие паузы.</li>
+            <li>NASM: параметры тренировки управляются через подходы, повторы, темп, отдых и интенсивность; для выносливости часто используются короткие интервалы отдыха.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Домашний тренер</span>
+      <span>Сайт хранит данные только в браузере через localStorage.</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
