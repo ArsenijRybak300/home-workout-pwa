@@ -1,4 +1,4 @@
-const CACHE_NAME = 'home-workout-pwa-v5';
+const CACHE_NAME = 'home-workout-pwa-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -53,4 +53,9 @@ self.addEventListener('fetch', event => {
         return response;
       }))
   );
+});
+
+
+self.addEventListener('message', event => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });

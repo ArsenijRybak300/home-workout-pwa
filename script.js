@@ -239,7 +239,7 @@ function renderPlan() {
 
   const exerciseTabs = profileKeys.map(exKey => `
     <button type="button" class="exercise-plan-tab ${exKey === activeKey ? 'active' : ''}" data-ex="${exKey}">
-      ${exercises[exKey].name}
+      <span>${exercises[exKey].name}</span>
     </button>
   `).join('');
 
@@ -255,7 +255,7 @@ function renderPlan() {
     : `data-done-key="${nextSet.doneKey}" data-rest="${nextSet.rest}" data-title="${activeExercise.name}: подход ${nextSet.index}"`;
   const restControl = `
     <div class="inline-rest-timer" role="timer" aria-live="polite">
-      <span class="inline-rest-label">ОТДЫХ</span>
+      <span class="inline-rest-label">ПАУЗА ОТДЫХА</span>
       <strong id="inlineTimerTime">${formatTime(timer.secondsLeft)}</strong>
       <small>${timer.title || 'Пауза перед следующим подходом'}</small>
       <div class="inline-rest-actions">
@@ -288,8 +288,11 @@ function renderPlan() {
       </div>
 
       <section class="active-workout-screen" aria-live="polite">
-        <p class="active-workout-title">${activeExercise.name.toUpperCase()}</p>
-        <p class="active-workout-info">Максимум: ${maxValue} ${activeExercise.unit} · Итого: ${total} ${activeExercise.unit} · Готово: ${doneCount}/${sets.length}</p>
+        <div class="active-workout-header">
+          <p class="active-workout-kicker">Упражнение</p>
+          <p class="active-workout-title">${activeExercise.name.toUpperCase()}</p>
+          <p class="active-workout-info">Максимум: ${maxValue} ${activeExercise.unit} · Итого: ${total} ${activeExercise.unit} · Готово: ${doneCount}/${sets.length}</p>
+        </div>
 
         ${mainControl}
 
@@ -342,10 +345,8 @@ function completeSet(doneKey, rest, title) {
 
 function updateTimerDisplays() {
   const timeText = formatTime(Math.max(0, timer.secondsLeft));
-  $('#timerTitle').text(timer.title || 'Готов к работе');
-  $('#timerTime').text(timeText);
   $('#inlineTimerTime').text(timeText);
-  $('#pauseTimer, #pauseInlineTimer').text(timer.paused ? 'Продолжить' : 'Пауза');
+  $('#pauseInlineTimer').text(timer.paused ? 'Продолжить' : 'Пауза');
 }
 
 function clearActiveTimer(updateScreen = true) {
@@ -356,9 +357,6 @@ function clearActiveTimer(updateScreen = true) {
   timer.paused = false;
   timer.title = '';
   timer.contextKey = '';
-  $('#timerTitle').text('Готов к работе');
-  $('#timerTime').text('00:00');
-  $('#pauseTimer').text('Пауза');
   if (updateScreen) renderPlan();
 }
 
@@ -369,9 +367,6 @@ function finishRestTimer(playSound = true) {
   timer.total = 0;
   timer.paused = false;
   timer.contextKey = '';
-  $('#timerTitle').text('Отдых закончен — следующий подход');
-  $('#timerTime').text('00:00');
-  $('#pauseTimer').text('Пауза');
   if (playSound) beep();
   renderPlan();
 }
@@ -494,11 +489,6 @@ $(function () {
     completeSet(btn.data('done-key'), btn.data('rest'), btn.data('title'));
   });
 
-  $(document).on('click', '.finish-set', function () {
-    const btn = $(this);
-    const doneKey = btn.closest('.set-item').data('done-key');
-    completeSet(doneKey, btn.data('rest'), btn.data('title'));
-  });
 
   function toggleTimerPause() {
     if (!timer.interval) return;
@@ -506,12 +496,7 @@ $(function () {
     updateTimerDisplays();
   }
 
-  $('#pauseTimer').on('click', toggleTimerPause);
   $(document).on('click', '#pauseInlineTimer', toggleTimerPause);
-
-  $('#resetTimer').on('click', function () {
-    clearActiveTimer(true);
-  });
 
   $(document).on('click', '#skipInlineTimer', function () {
     if (!timer.interval) return;
